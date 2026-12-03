@@ -1,9 +1,12 @@
+import { faCircleInfo } from "@fortawesome/free-solid-svg-icons";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+
 const tekstLista = [
   {
     id: 0,
     srpski: (
       <>
-        <p className="sadrzajNaslov">О нама</p>
+        <p className="sadrzajNaslov"><FontAwesomeIcon icon={faCircleInfo} />{"   "}О нама</p>
         <hr />
         <p className="sadrzaj">
           Добродошли у геодетски биро који је основан 1998. године у Чачку.
@@ -12,7 +15,9 @@ const tekstLista = [
         </p>
 
         <div className="sadrzaj" style={{ marginTop: "-30px" }}>
-          Нудимо:
+          <p style={{ marginTop: "10px" }}>
+
+            Нудимо:</p>
           <ul style={{ marginLeft: "50px" }}>
             <li>
               Консултације - проверавамо статус парцела и услове за парцелације
@@ -33,7 +38,7 @@ const tekstLista = [
           </ul>
         </div>
 
-        <p className="sadrzaj">
+        <p className="sadrzaj" style={{ marginTop: "-10px" }}>
           Наш тим гарантује уговорене рокове и техничку прецизност како би сваки
           пројекат био у складу са свим прописима. Било да вам је потребна
           правна сигурност ваше непокретности, израда пројеката или теренски
@@ -43,7 +48,7 @@ const tekstLista = [
     ),
     engleski: (
       <>
-        <p className="sadrzajNaslov">About</p>
+        <p className="sadrzajNaslov"><FontAwesomeIcon icon={faCircleInfo} />{"   "}About</p>
         <hr />
         <p className="sadrzaj">
           Welcome to a surveying bureau founded in 1998 in Čačak.
@@ -52,7 +57,8 @@ const tekstLista = [
         </p>
 
         <div className="sadrzaj" style={{ marginTop: "-30px" }}>
-          We offer:
+          <p style={{ marginTop: "10px" }}>
+            We offer:</p>
           <ul style={{ marginLeft: "50px" }}>
             <li>
               Consultations – we check parcel status and conditions for land
@@ -75,7 +81,7 @@ const tekstLista = [
           </ul>
         </div>
 
-        <p className="sadrzaj">
+        <p className="sadrzaj" style={{ marginTop: "-10px" }}>
           Our team guarantees agreed deadlines and technical precision so that
           every project complies with all regulations. Whether you need legal
           security for your property, project preparation, or high-precision

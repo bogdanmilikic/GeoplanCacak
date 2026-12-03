@@ -6,30 +6,29 @@ import {
   faStreetView,
   faPhone,
   faClock,
-} from "@fortawesome/free-solid-svg-icons";
-import {
-  faChevronCircleUp,
   faEnvelope,
   faMap,
+  faAddressCard,
+  faQuestionCircle,
+  faImages,
 } from "@fortawesome/free-solid-svg-icons";
 
-import Switch from "react-switch";
-
-import ReactCountryFlag from "react-country-flag";
 import Prevodilac from "./Komponente/Prevodilac";
 import tekstLista from "./Komponente/Tekst";
-
 import Pitanje from "./Komponente/Pitanje";
-
 import DonjiDeo from "./Komponente/DonjiDeo";
 import Galerija from "./Komponente/Galerija";
+import KontaktPolje from "./Komponente/KontaktPolje";
+import GornjiDeoSlideBar from "./Komponente/GornjiDeoSidebar";
 
 function App() {
-  //userName se zove userName jer me mrzi da menjam sve u logInDugmeNaziv :/
-
   const [aktivnoDugme, setAktivnoDugme] = useState(0);
-
-  const [uradiAnimaciju, setUradiAnimaciju] = useState(0);
+  const [trenutniScroll, setTrenutniScroll] = useState(0);
+  const [oNamaScroll, setONamaScroll] = useState(0);
+  const [kontaktScroll, setKontaktScroll] = useState(0);
+  const [galerijaScroll, setGalerijaScroll] = useState(0);
+  const [gornjiDeoSideBarOpen, setGornjiDeoSideBarOpen] = useState(false);
+  const [scroll, setScroll] = useState(true);
   const [prevedi, setPrevedi] = useState(false);
 
   const slike = [
@@ -41,216 +40,224 @@ function App() {
     "Slika6.jpg",
     "Slika7.jpg",
   ];
+
   const [poruka, setPoruka] = useState({
     srb: "",
     eng: "",
   });
 
-  const sadrzajNiz = [
-    <div className="divSadrzaj">
-      <p className="sadrzaj" style={{ textAlign: "center" }}>
-        <FontAwesomeIcon
-          icon={faChevronCircleUp}
-          style={{ marginRight: "5px" }}
-        />
-        {"     "}
-        <Prevodilac
-          engleski={"Choose one of the options"}
-          srpski={"Изаберите једну од опција"}
-          prevod={prevedi}
-        />
-        {"     "}
-        <FontAwesomeIcon
-          icon={faChevronCircleUp}
-          style={{ marginLeft: "5px" }}
-        />
-      </p>
-    </div>,
-    <div
-      className="divSadrzaj"
-      style={window.innerWidth >= 800 ? { width: "90%" } : null}
-    >
-      <Prevodilac
-        engleski={tekstLista[0].engleski}
-        prevod={prevedi}
-        srpski={tekstLista[0].srpski}
-      />
-    </div>,
-    <div className="divSadrzaj">
-      <p className="sadrzajNaslov">
-        <Prevodilac srpski={"Контакт"} engleski={"Contact"} prevod={prevedi} />
-      </p>
-      <hr />
-      <div className="sadrzaj">
-        <FontAwesomeIcon icon={faEnvelope} /> Email - geoplancacak@mts.rs /
-        milan.geoplan@gmail.com
-        <br />
-        <FontAwesomeIcon icon={faPhone} style={{ marginTop: "10px" }} />{" "}
-        <Prevodilac srpski={"Тел/Факс"} engleski={"Tel/Fax"} prevod={prevedi} />{" "}
-        - 032/341 368 /// 064/133 71 58
-        <br />
-        <FontAwesomeIcon
-          icon={faStreetView}
-          style={{ marginTop: "10px" }}
-        />{" "}
-        <Prevodilac engleski={"Street"} srpski={"Улица"} prevod={prevedi} /> -
-        <Prevodilac
-          engleski={" 32000 Čačak, Kralja Petra I br.30"}
-          srpski={" 32000 Чачак, Краља Петра I бр.30"}
-          prevod={prevedi}
-        />
-        <br />
-        <FontAwesomeIcon icon={faClock} style={{ marginTop: "10px" }} />{" "}
-        <Prevodilac
-          engleski={"Work time"}
-          srpski={"Радно време"}
-          prevod={prevedi}
-        />{" "}
-        :
-        <ul style={{ marginLeft: "50px" }}>
-          <li>
-            <Prevodilac
-              prevod={prevedi}
-              engleski={"Monday-Friday"}
-              srpski={"Понедељак-Петак"}
-            />{" "}
-            : 07:00-15:00
-          </li>
-          <li>
-            <Prevodilac
-              prevod={prevedi}
-              engleski={"Saturday-Sunday"}
-              srpski={"Subota-Nedelja"}
-            />
-            :{" "}
-            <Prevodilac
-              prevod={prevedi}
-              engleski={"closed"}
-              srpski={"zatvoreno"}
-            />
-          </li>
-        </ul>
-        <FontAwesomeIcon icon={faMap} style={{ marginTop: "5px" }} />{" "}
-        <Prevodilac
-          engleski={"Location"}
-          srpski={"Локација"}
-          prevod={prevedi}
-        />
-        :
-        <center>
-          <iframe
-            title="Mapa"
-            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2875.1783104725055!2d20.344077426189436!3d43.89357357109168!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xa8c75bda6b72a62f%3A0x47e411746b24cbbc!2sGEOPLAN%20%C4%8CA%C4%8CAK%20-%20GEOMETAR!5e0!3m2!1ssr!2srs!4v1764458083250!5m2!1ssr!2srs"
-          ></iframe>
-        </center>
-        <p className="sadrzajNaslov">
-          <Prevodilac
-            prevod={prevedi}
-            srpski={"Поставите питање"}
-            engleski={"Ask a question"}
-          />{" "}
-        </p>{" "}
-        <hr />
-        <Pitanje prevod={prevedi} poruka={poruka} setPoruka={setPoruka} />
-      </div>
-    </div>,
-    <div className="divSadrzaj" style={{ width: "95%" }}>
-      <p className="sadrzajNaslov">
-        <Prevodilac srpski={"Галерија"} engleski={"Gallery"} prevod={prevedi} />
-      </p>
-      <hr />
-      <Galerija slike={slike} prevod={prevedi} />
-    </div>,
-  ];
 
-  const [animate, setAnimate] = useState(false);
 
-  const handlePrevedi = () => {
-    setPrevedi(!prevedi);
-  };
   useEffect(() => {
-    setAnimate(true);
-    const timeout = setTimeout(() => setAnimate(false), 500);
-    return () => clearTimeout(timeout);
-  }, [uradiAnimaciju]);
+    if ("scrollRestoration" in window.history) {
+      window.history.scrollRestoration = "manual";
+    }
+    window.scrollTo(0, 0);
+  }, []);
+
+  useEffect(() => {
+    const izracunajPozicije = () => {
+      const offset = 150;
+      const oNama = document.getElementById("oNama");
+      const kontakt = document.getElementById("kontakt");
+      const galerija = document.getElementById("galerija");
+
+      if (oNama) {
+        setONamaScroll(oNama.getBoundingClientRect().top + window.scrollY - offset);
+      }
+      if (kontakt) {
+        setKontaktScroll(kontakt.getBoundingClientRect().top + window.scrollY - offset);
+      }
+      if (galerija) {
+        setGalerijaScroll(galerija.getBoundingClientRect().top + window.scrollY - offset);
+      }
+    };
+
+    izracunajPozicije();
+    window.addEventListener("resize", izracunajPozicije);
+    return () => {
+      window.removeEventListener("resize", izracunajPozicije);
+    };
+  }, [prevedi]);
+
+  useEffect(() => {
+    const onAnyScroll = (e) => {
+      const target = e.target;
+      const scrollTop =
+        target === document
+          ? window.scrollY || document.documentElement.scrollTop
+          : target.scrollTop;
+
+      setTrenutniScroll(scrollTop);
+      console.log("SCROLL:", {
+        scrollTop,
+        targetTag: target === document ? "window/document" : target.tagName,
+        targetClass: target.className || "",
+        oNamaScroll,
+        kontaktScroll,
+        galerijaScroll,
+        aktivnoDugme,
+      });
+    };
+
+    document.addEventListener("scroll", onAnyScroll, {
+      capture: true,
+      passive: true,
+    });
+    return () => {
+      document.removeEventListener("scroll", onAnyScroll, { capture: true });
+    };
+  }, [oNamaScroll, kontaktScroll, galerijaScroll, aktivnoDugme]);
+
+  useEffect(() => {
+    if (!scroll) return;
+
+    if (trenutniScroll < oNamaScroll) {
+      setAktivnoDugme(0);
+    } else if (trenutniScroll < kontaktScroll) {
+      setAktivnoDugme(1);
+    } else if (trenutniScroll < galerijaScroll) {
+      setAktivnoDugme(2);
+    } else {
+      setAktivnoDugme(3);
+    }
+  }, [scroll, oNamaScroll, kontaktScroll, galerijaScroll, trenutniScroll]);
 
   return (
     <>
+      <GornjiDeoSlideBar prevodi={prevedi} otvoren={gornjiDeoSideBarOpen} handleSideBar={() => setGornjiDeoSideBarOpen(false)} setScroll={setScroll} setTrenutnaPozicija={setTrenutniScroll} oNamaScroll={oNamaScroll} kontaktScroll={kontaktScroll} setAktivno={setAktivnoDugme} aktivno={aktivnoDugme} prviId={'oNama'} drugiId={'kontakt'} treciId={'galerija'} />
       <div className="bg" />
-      <div style={{ position: "relative" }}>
+      <div style={{ position: "relative", marginTop: "30px" }}>
         <header>
           <GornjiDeo
             prevedi={prevedi}
             slika="GeoPlanLogo.png"
             aktivno={aktivnoDugme}
             setAktivno={setAktivnoDugme}
-            setUradiAnimaciju={setUradiAnimaciju}
+            kontaktScroll={kontaktScroll}
+            galerijaScroll={galerijaScroll}
+            oNamaScroll={oNamaScroll}
+            setTrenutnaPozicija={setTrenutniScroll}
+            prviId="oNama"
+            drugiId="kontakt"
+            treciId="galerija"
+            setScroll={setScroll}
+            setPrevedi={setPrevedi}
+            setGornjiDeoSideBarOpen={setGornjiDeoSideBarOpen}
           />
-          <div className="logInDugmePozicija">
-            <div style={{ position: "relative" }}>
-              <div className="switchPolje">
-                <p style={{ marginBottom: "5px" }}>
-                  {" "}
-                  <Prevodilac
-                    engleski={"Language:"}
-                    srpski={"Jezik:"}
-                    prevod={prevedi}
-                  />
-                </p>
-
-                {"   "}
-                <Switch
-                  onColor="rgb(255,255,255,0.6)"
-                  offColor="rgb(255,255,255,0.6)"
-                  checked={prevedi}
-                  onChange={handlePrevedi}
-                  uncheckedIcon={
-                    <ReactCountryFlag
-                      svg
-                      countryCode="RS"
-                      style={{
-                        fontSize: "30px",
-                      }}
-                    />
-                  }
-                  checkedIcon={
-                    <ReactCountryFlag
-                      svg
-                      countryCode="GB"
-                      style={{
-                        fontSize: "30px",
-                      }}
-                    />
-                  }
-                />
-                <br />
-
-                <p style={{ marginTop: "5px" }}>
-                  <Prevodilac
-                    engleski={"English"}
-                    srpski={"Srpski"}
-                    prevod={prevedi}
-                  />
-                </p>
-              </div>
-            </div>
-          </div>
         </header>
         <br />
-        <main>
-          <div className={`divCentriranje ${animate ? "animate" : ""}`}>
-            {sadrzajNiz[aktivnoDugme]}
+        <main
+          style={{
+            position: "relative",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: "24px",
+            width: "100%",
+          }}
+        >
+
+          <div className="divSadrzaj" id="oNama">
+            <Prevodilac
+              engleski={tekstLista[0].engleski}
+              prevod={prevedi}
+              srpski={tekstLista[0].srpski}
+            />
+          </div>
+
+          <div className="divSadrzaj" id="kontakt">
+            <p className="sadrzajNaslov"><FontAwesomeIcon icon={faAddressCard} />{"   "}
+              <Prevodilac srpski="Контакт" engleski="Contact" prevod={prevedi} />
+            </p>
+            <hr />
+            <div className="kontaktDivPolja">
+              <KontaktPolje ikonica={<FontAwesomeIcon icon={faEnvelope} />}>
+                geoplancacak@mts.rs <br />
+                milan.geoplan@gmail.com
+              </KontaktPolje>
+              <KontaktPolje ikonica={<FontAwesomeIcon icon={faPhone} />}>
+                032/341 368 <br /> 064/133 71 58
+              </KontaktPolje>
+              <KontaktPolje ikonica={<FontAwesomeIcon icon={faStreetView} />}>
+                <Prevodilac
+                  engleski=" 32000 Čačak, Kralja Petra I br.30"
+                  srpski=" 32000 Чачак, Краља Петра I бр.30"
+                  prevod={prevedi}
+                />
+              </KontaktPolje>
+              <KontaktPolje ikonica={<FontAwesomeIcon icon={faClock} />}>
+                <Prevodilac
+                  prevod={prevedi}
+                  engleski="Monday-Friday"
+                  srpski="Понедељак-Петак"
+                />{" "}
+                : 07:00-15:00<br />
+                <Prevodilac
+                  prevod={prevedi}
+                  engleski="Saturday-Sunday"
+                  srpski="Subota-Nedelja"
+                />
+                :{" "}
+                <Prevodilac
+                  prevod={prevedi}
+                  engleski="closed"
+                  srpski="zatvoreno"
+                />
+
+              </KontaktPolje>
+
+            </div>
+            <div className="sadrzaj">
+
+
+              <div
+                className="kontaktDiv"
+              ><div className="mapaDiv">
+                  <p className="sadrzajNaslov">
+                    <FontAwesomeIcon icon={faMap} />{" "}
+                    <Prevodilac
+                      engleski="Location"
+                      srpski="Локација"
+                      prevod={prevedi}
+                    />
+                    :</p>
+                  <hr />
+                  <center>
+                    <iframe
+                      title="Mapa"
+                      src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2875.1783104725055!2d20.344077426189436!3d43.89357357109168!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xa8c75bda6b72a62f%3A0x47e411746b24cbbc!2sGEOPLAN%20%C4%8CA%C4%8CAK%20-%20GEOMETAR!5e0!3m2!1ssr!2srs!4v1764458083250!5m2!1ssr!2srs"
+                      className="mapa"
+                    /></center></div>
+                <div className="pitanjeDiv">
+                  <p className="sadrzajNaslov">
+                    <FontAwesomeIcon icon={faQuestionCircle} />{"   "}
+                    <Prevodilac
+                      prevod={prevedi}
+                      srpski="Поставите питање"
+                      engleski="Ask a question"
+                    />{" "}
+                  </p>
+                  <hr />
+                  <Pitanje prevod={prevedi} poruka={poruka} setPoruka={setPoruka} />
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+          <div className="divSadrzaj" id="galerija">
+            <p className="sadrzajNaslov">
+              <FontAwesomeIcon icon={faImages} />{"   "}
+              <Prevodilac srpski="Галерија" engleski="Gallery" prevod={prevedi} />
+            </p>
+            <hr />
+            <Galerija slike={slike} prevod={prevedi} />
           </div>
         </main>
       </div>
 
       <DonjiDeo
-        pozicija={
-          aktivnoDugme === 0 ||
-          (window.innerHeight > 1080 && window.innerWidth > 1000)
-            ? "absolute"
-            : "relative"
-        }
       />
     </>
   );

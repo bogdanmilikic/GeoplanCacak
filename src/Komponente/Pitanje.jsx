@@ -112,7 +112,7 @@ const Pitanje = ({ prevod, poruka, setPoruka, aktivno }) => {
   }, [aktivno, setObavestenje]);
 
   return (
-    <div>
+    <div >
       {obavestenje ? (
         <Alert
           setOpen={setObavestenje}
@@ -122,7 +122,6 @@ const Pitanje = ({ prevod, poruka, setPoruka, aktivno }) => {
       ) : undefined}
 
       <input
-        style={{ width: "80%" }}
         placeholder={imePlace}
         className="zakazivanjeDatum"
         onChange={(e) => {
@@ -130,7 +129,6 @@ const Pitanje = ({ prevod, poruka, setPoruka, aktivno }) => {
         }}
       ></input>
       <input
-        style={{ width: "80%" }}
         placeholder={eMailPlace}
         type="email"
         className="zakazivanjeDatum"
@@ -148,24 +146,22 @@ const Pitanje = ({ prevod, poruka, setPoruka, aktivno }) => {
           setPitanje(e.target.value);
         }}
       />
-      <br />
-
-      <div className="recaptcha-container">
+      <div style={{ display: "flex", gap: "10px", justifyContent: "center", alignItems: "center", marginTop: "10px" }}>     <div className="recaptcha-container">
         <ReCAPTCHA
           sitekey="6Lfsf_YqAAAAANTs7iyvELAqPgr_1JQybpV6fLcl"
           onChange={handleRecaptcha}
-          size="compact"
+          size="normal"
         />
-      </div>
-      <br />
-      <button
+      </div>    <button
         className={posalji === false ? "neaktivnoDugmePitanje" : "pitanjeDugme"}
         disabled={posalji === false}
         onClick={handlePitanje}
-      >
-        <Prevodilac prevod={prevod} srpski={"Пошаљи "} engleski={"Send "} />
-        <FontAwesomeIcon icon={faArrowRightFromBracket} />
-      </button>
+      ><Prevodilac prevod={prevod} srpski={"Пошаљи "} engleski={"Send "} />
+          <FontAwesomeIcon icon={faArrowRightFromBracket} />
+        </button></div>
+
+
+
     </div>
   );
 };
