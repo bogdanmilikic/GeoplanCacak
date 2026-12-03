@@ -20,40 +20,59 @@ const GornjiDeoSlideBar = ({
 }) => {
     const timeoutRef = useRef(null);
 
-    const idiNaSekciju = (redniBroj, elementId, pozicija) => {
-        setScroll(false);
-        setTrenutnaPozicija(pozicija);
-        setAktivno(redniBroj);
-
-        handleSideBar();
-
+    const ocistiTajmer = () => {
         if (timeoutRef.current) {
             clearTimeout(timeoutRef.current);
+            timeoutRef.current = null;
+        }
+    };
+
+    const skrolujDoSekcije = (elementId, pozicija) => {
+        const element = document.getElementById(elementId);
+        const headerOffset = 65;
+
+        if (element) {
+            const top =
+                element.getBoundingClientRect().top + window.scrollY - headerOffset;
+            window.scrollTo(0, Math.max(0, top));
+        } else if (typeof pozicija === "number") {
+            window.scrollTo(0, Math.max(0, pozicija));
+        }
+    };
+
+    const idiNaSekciju = (redniBroj, elementId, pozicija) => {
+        ocistiTajmer();
+
+        setScroll(false);
+        setAktivno(redniBroj);
+        if (typeof pozicija === "number") {
+            setTrenutnaPozicija(pozicija);
         }
 
-        timeoutRef.current = setTimeout(() => {
-            const element = document.getElementById(elementId);
-            if (element) {
-                element.scrollIntoView({ behavior: "smooth" });
-            }
+        skrolujDoSekcije(elementId, pozicija);
+        handleSideBar();
 
-            timeoutRef.current = setTimeout(() => {
-                setScroll(true);
-            }, 700);
-        }, 50);
+        timeoutRef.current = setTimeout(() => {
+            setScroll(true);
+        }, 900);
     };
 
     useEffect(() => {
         return () => {
-            if (timeoutRef.current) {
-                clearTimeout(timeoutRef.current);
-            }
+            ocistiTajmer();
         };
     }, []);
 
     return (
-        <div className={`sideBarContainer ${otvoren ? "sideBarOtvoren" : ""}`}>
-            <div className="sideBarDiv" style={{ width: "60%" }}>
+        <div
+            className={`sideBarContainer ${otvoren ? "sideBarOtvoren" : ""}`}
+            onClick={handleSideBar}
+        >
+            <div
+                className="sideBarDiv"
+                style={{ width: "60%" }}
+                onClick={(e) => e.stopPropagation()}
+            >
                 <div className="sideBarGornjiDeo">
                     <button
                         type="button"
@@ -78,13 +97,11 @@ const GornjiDeoSlideBar = ({
                     onClick={() => idiNaSekciju(1, prviId, oNamaScroll)}
                     style={{
                         width: "100%",
-                        minHeight: "44px",
-                        height: "6%",
+                        minHeight: "48px",
+                        height: "auto",
                         textAlign: "center",
                         justifyContent: "center",
                         marginTop: "15px",
-                        position: "relative",
-                        zIndex: 2,
                     }}
                 >
                     <Prevodilac engleski="About" srpski="О нама" prevod={prevodi} />
@@ -98,12 +115,10 @@ const GornjiDeoSlideBar = ({
                     onClick={() => idiNaSekciju(2, drugiId, kontaktScroll)}
                     style={{
                         width: "100%",
-                        minHeight: "44px",
-                        height: "6%",
+                        minHeight: "48px",
+                        height: "auto",
                         textAlign: "center",
                         justifyContent: "center",
-                        position: "relative",
-                        zIndex: 2,
                     }}
                 >
                     <Prevodilac engleski="Contact" srpski="Контакт" prevod={prevodi} />
@@ -117,12 +132,10 @@ const GornjiDeoSlideBar = ({
                     onClick={() => idiNaSekciju(3, treciId, galerijaScroll)}
                     style={{
                         width: "100%",
-                        minHeight: "44px",
-                        height: "6%",
+                        minHeight: "48px",
+                        height: "auto",
                         textAlign: "center",
                         justifyContent: "center",
-                        position: "relative",
-                        zIndex: 2,
                     }}
                 >
                     <Prevodilac engleski="Gallery" srpski="Галерија" prevod={prevodi} />
