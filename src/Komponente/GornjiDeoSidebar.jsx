@@ -18,30 +18,22 @@ const GornjiDeoSlideBar = ({
     prevodi,
     otvoren,
 }) => {
-    const timeoutRef = useRef(null);
+    const scrollTimerRef = useRef(null);
+    const lockTimerRef = useRef(null);
 
-    const ocistiTajmer = () => {
-        if (timeoutRef.current) {
-            clearTimeout(timeoutRef.current);
-            timeoutRef.current = null;
+    const ocistiTajmere = () => {
+        if (scrollTimerRef.current) {
+            clearTimeout(scrollTimerRef.current);
+            scrollTimerRef.current = null;
         }
-    };
-
-    const skrolujDoSekcije = (elementId, pozicija) => {
-        const element = document.getElementById(elementId);
-        const headerOffset = 65;
-
-        if (element) {
-            const top =
-                element.getBoundingClientRect().top + window.scrollY - headerOffset;
-            window.scrollTo(0, Math.max(0, top));
-        } else if (typeof pozicija === "number") {
-            window.scrollTo(0, Math.max(0, pozicija));
+        if (lockTimerRef.current) {
+            clearTimeout(lockTimerRef.current);
+            lockTimerRef.current = null;
         }
     };
 
     const idiNaSekciju = (redniBroj, elementId, pozicija) => {
-        ocistiTajmer();
+        ocistiTajmere();
 
         setScroll(false);
         setAktivno(redniBroj);
@@ -49,17 +41,25 @@ const GornjiDeoSlideBar = ({
             setTrenutnaPozicija(pozicija);
         }
 
-        skrolujDoSekcije(elementId, pozicija);
         handleSideBar();
 
-        timeoutRef.current = setTimeout(() => {
-            setScroll(true);
-        }, 900);
+        scrollTimerRef.current = setTimeout(() => {
+            const element = document.getElementById(elementId);
+            if (element) {
+                element.scrollIntoView({ behavior: "smooth", block: "start" });
+            } else if (typeof pozicija === "number") {
+                window.scrollTo({ top: pozicija, behavior: "smooth" });
+            }
+
+            lockTimerRef.current = setTimeout(() => {
+                setScroll(true);
+            }, 800);
+        }, 120);
     };
 
     useEffect(() => {
         return () => {
-            ocistiTajmer();
+            ocistiTajmere();
         };
     }, []);
 
