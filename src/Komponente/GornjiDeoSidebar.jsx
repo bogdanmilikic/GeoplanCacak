@@ -20,11 +20,13 @@ const GornjiDeoSlideBar = ({
         setScroll(false);
         setTrenutnaPozicija(oNamaScroll);
         setAktivno(1);
+
         document.getElementById(prviId).scrollIntoView({ behavior: "smooth" });
         setTimeout(() => {
             setScroll(true);
         }, 700);
     };
+
     const handleKontakt = () => {
         setScroll(false);
         setTrenutnaPozicija(kontaktScroll);
@@ -43,6 +45,7 @@ const GornjiDeoSlideBar = ({
             setScroll(true);
         }, 700);
     };
+
     return (
         <div className={`sideBarContainer ${otvoren ? "sideBarOtvoren" : ""}`}>
             <div className="sideBarDiv" style={{ width: "60%" }}>
