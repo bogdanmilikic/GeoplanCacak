@@ -826,6 +826,7 @@ li {
   position: relative;
   width: 50%;
   text-align: center;
+  z-index: 1;
 }
 
 .galerijaDivVelikeSlike:hover .galerijaTekst {
@@ -1256,7 +1257,6 @@ ul {
   }
 
   .galerijaUnutrasnjiDiv {
-    height: 400px;
     margin: 0px;
     gap: 0px;
   }
@@ -1324,7 +1324,7 @@ ul {
   }
 
   .galerijaUnutrasnjiDiv {
-    height: 400px;
+    height: 450px;
     margin: 0px;
     gap: 0px;
   }
@@ -1507,7 +1507,7 @@ ul {
   }
 
   .galerijaUnutrasnjiDiv {
-    height: 400px;
+    height: 440px;
   }
 
   .galerijaVelikeSlike {
