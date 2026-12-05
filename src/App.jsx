@@ -111,11 +111,15 @@ function App() {
 
   useEffect(() => {
     if (!scroll) return;
-
     if (trenutniScroll < oNamaScroll) {
       setAktivnoDugme(0);
     } else if (trenutniScroll < kontaktScroll) {
       setAktivnoDugme(1);
+    } else if (
+      window.innerWidth < 651 &&
+      trenutniScroll >= galerijaScroll - 300
+    ) {
+      setAktivnoDugme(3);
     } else if (trenutniScroll < galerijaScroll) {
       setAktivnoDugme(2);
     } else {
